@@ -10,13 +10,18 @@ import type {
 } from '@/src/types';
 import { DEFAULT_MAPS_URL, DEFAULT_TELEGRAM_HANDLE, OFFICIAL_LOGO_URL } from '@/src/utils/validators';
 
-export const IMG_HERO_RECEPTION = '/src/assets/images/hero_reception_salon_1797802054850.jpg';
-export const IMG_HAIR_ATELIER = '/src/assets/images/service_hair_atelier_1797802055575.jpg';
-export const IMG_NAIL_BAR = '/src/assets/images/service_nail_bar_1797802055198.jpg';
-export const IMG_SKINCARE_SUITE = '/src/assets/images/service_skincare_suite_1797802054393.jpg';
-export const IMG_MASTER_1 = '/src/assets/images/portrait_master_1_1797802055058.jpg';
-export const IMG_MASTER_2 = '/src/assets/images/portrait_master_2_1797802056707.jpg';
-export const IMG_REAL_INTERIOR = '/assets/aistudio/12_2c377f01.jpg';
+const BASE_PREFIX =
+  typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL.replace(/\/$/, '')
+    : '';
+
+export const IMG_HERO_RECEPTION = `${BASE_PREFIX}/src/assets/images/hero_reception_salon_1797802054850.jpg`;
+export const IMG_HAIR_ATELIER = `${BASE_PREFIX}/src/assets/images/service_hair_atelier_1797802055575.jpg`;
+export const IMG_NAIL_BAR = `${BASE_PREFIX}/src/assets/images/service_nail_bar_1797802055198.jpg`;
+export const IMG_SKINCARE_SUITE = `${BASE_PREFIX}/src/assets/images/service_skincare_suite_1797802054393.jpg`;
+export const IMG_MASTER_1 = `${BASE_PREFIX}/src/assets/images/portrait_master_1_1797802055058.jpg`;
+export const IMG_MASTER_2 = `${BASE_PREFIX}/src/assets/images/portrait_master_2_1797802056707.jpg`;
+export const IMG_REAL_INTERIOR = `${BASE_PREFIX}/assets/aistudio/12_2c377f01.jpg`;
 
 export const DEFAULT_AVAILABILITY: MasterAvailability = {
   workingHours: {

@@ -60,13 +60,18 @@ function PublicRoute({ children }: { children: ReactNode }) {
   return <PublicLayout>{children}</PublicLayout>;
 }
 
+const routerBasename =
+  import.meta.env.BASE_URL && import.meta.env.BASE_URL !== '/'
+    ? import.meta.env.BASE_URL.replace(/\/$/, '')
+    : '/';
+
 export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
         <AuthProvider>
           <StudioDataProvider>
-            <BrowserRouter>
+            <BrowserRouter basename={routerBasename}>
               <ScrollToTop />
               <Suspense fallback={<PageFallback />}>
                 <Routes>
