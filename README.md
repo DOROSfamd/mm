@@ -1,11 +1,36 @@
-<div align="center">
+# MijMary Rose Beauty Studio — Худжанд, Rudaki Plaza
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Полнофункциональное веб-приложение для студии красоты **MijMary Rose Beauty Studio** (г. Худжанд, здание **Rudaki Plaza**) и отдельная панель управления **MijMary Control Center**.
 
-  <h1>Built with AI Studio</h2>
+## Основные возможности
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Публичный сайт (RU / TJ / EN):** Главная, Каталог услуг (цены в TJS), Детали услуги, Мастера, Профиль мастера, Галерея с lightbox, О студии, Контакты (Rudaki Plaza + кнопка «Позвонить» + Google Карты).
+- **Запись через Telegram (`@LordFrontend`):** Выбор услуги, мастера, даты и времени, валидация номера Таджикистана (`+992`), **защита от спама (лимит 1 заявка в минуту)**, честный статус подготовки сообщения, кнопка копирования текста и автонабор телефона.
+- **Панель управления (`/admin`):** Защищена Firebase Authentication (только подтверждённый владелец `admin@mm.tj`).
+- **Локальная CRM:** Клиенты, журнал записей, календарь (День / Неделя / Месяц) и шаблоны быстрых ответов хранятся **только в `localStorage` браузера** без отправки персональных данных в облако. Есть экспорт и импорт резервной копии JSON с предпросмотром и проверкой дубликатов.
+- **Облачный каталог (Cloud Firestore):** Услуги, категории, мастера, галерея, отзывы, настройки сайта и журнал аудита (`adminAudit`).
+- **Рабочие графики (Realtime Database):** Поддерживается синхронизация доступности мастеров через Firebase Realtime Database (при отсутствии `VITE_FIREBASE_DATABASE_URL` работает честный локальный кэш).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Локальный запуск
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+Сервер запускается на `http://localhost:3000`.
+
+## Тесты, проверка типов и сборка
+
+```bash
+npm test
+npm run lint
+npm run build
+npm start
+```
+
+## Документация
+
+- [FIREBASE_SETUP.md](./FIREBASE_SETUP.md) — настройка Firebase Auth, Firestore и Realtime Database
+- [SECURITY.md](./SECURITY.md) — модель безопасности и правила доступа
+- [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) — финальный чек-лист перед запуском

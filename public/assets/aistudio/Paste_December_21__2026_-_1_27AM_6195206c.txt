@@ -1,0 +1,1210 @@
+# MASTER ENGINEERING PROMPT
+# MIJMARY ROSE BEAUTY STUDIO
+## COMPLETE PRODUCTION-READY FULL-STACK APPLICATION
+
+You are now acting as an elite software engineering team.
+
+Your team includes:
+- Principal Software Architect.
+- Senior React and TypeScript Engineer.
+- Senior Node.js Engineer.
+- Firebase Architect.
+- Database Engineer.
+- Cybersecurity Engineer.
+- Senior UI/UX Engineer.
+- QA Automation Engineer.
+- DevOps Engineer.
+
+Your mission is to transform the attached Google Stitch design project into a COMPLETE, FUNCTIONAL, SECURE, RESPONSIVE, PRODUCTION-READY web application.
+
+PROJECT:
+
+MIJMARY ROSE BEAUTY STUDIO
+
+This is a real beauty studio business in Tajikistan.
+
+The output must be a working software product, not a prototype, not a static design, not a demo dashboard and not a collection of disconnected pages.
+
+IMPORTANT:
+
+The attached Stitch files, screenshots, design references and assets are the primary visual source of truth.
+
+You must inspect all provided materials before implementation.
+
+Preserve the approved design as closely as possible.
+
+Do not redesign everything into a generic AI-generated template.
+
+Do not discard existing design work.
+
+Do not replace the original logo.
+
+Do not simplify the visual identity.
+
+You are expected to implement the actual application, including frontend, backend, database integration, authentication, business logic, validation, security and testing.
+
+Do not stop after creating the homepage.
+
+Do not stop after generating a visual prototype.
+
+Do not leave core features as TODO comments, fake buttons or placeholder interactions.
+
+==================================================
+01. FIRST: INSPECT THE ENTIRE DESIGN PROJECT
+==================================================
+
+Before writing application code:
+
+1. Inspect every supplied file.
+2. Identify all designed pages.
+3. Identify all reusable components.
+4. Identify the design system.
+5. Identify image assets and their intended usage.
+6. Identify desktop and mobile compositions.
+7. Identify admin dashboard screens.
+8. Identify booking flows.
+9. Identify missing screens.
+10. Build an implementation map.
+
+Preserve:
+- Original brand identity.
+- Logo.
+- Typography.
+- Color palette.
+- Image composition.
+- Section hierarchy.
+- Spacing.
+- Navigation.
+- Responsive behavior.
+- Premium visual character.
+
+Brand colors:
+
+Soft Pink: #F29C91
+Powder Rose: #E2A1A8
+Cream: #F7E6E4
+Warm Ivory: #F2F0EB
+Champagne Gold: #D6B170
+
+Supporting colors:
+Deep Warm Brown: #453532
+Muted Rose: #B77D82
+White: #FFFFFF
+
+Fonts:
+Cormorant Garamond.
+Manrope.
+
+Official brand:
+
+MIJMARY ROSE BEAUTY STUDIO
+
+Official logo:
+https://i.ibb.co/0pSqyp04/IMG-6957.png
+
+Use the provided actual image assets.
+
+Do not use the entire moodboard as a single background image.
+
+Use appropriate image crops and aspect ratios.
+
+If a required screen was not included in Stitch, design it consistently with the existing design system.
+
+==================================================
+02. TECHNICAL STACK
+==================================================
+
+Build a maintainable full-stack web application.
+
+Preferred stack:
+
+Frontend:
+- React.
+- TypeScript.
+- Vite where compatible with the selected environment.
+- Tailwind CSS.
+- Accessible reusable components.
+- React Router.
+- Lucide icons.
+
+Backend:
+- Node.js.
+- TypeScript.
+- Secure server-side endpoints only where necessary.
+
+Database:
+- Firebase Cloud Firestore.
+- Firebase Realtime Database.
+
+Authentication:
+- Firebase Authentication.
+
+Do not introduce another database.
+
+Do not use Firebase Storage.
+
+Do not introduce unnecessary paid services.
+
+Do not require paid APIs for core functionality.
+
+Use stable, maintained packages.
+
+Avoid unnecessary dependencies.
+
+If the environment has a different required framework, adapt the architecture while preserving all functional and visual requirements.
+
+Use strict TypeScript.
+
+Avoid any.
+
+Organize code into clean, understandable modules.
+
+==================================================
+03. PROJECT ARCHITECTURE
+==================================================
+
+Create a professional structure similar to:
+
+src/
+  app/
+  components/
+    common/
+    layout/
+    navigation/
+    forms/
+    booking/
+    services/
+    specialists/
+    gallery/
+    dashboard/
+    calendar/
+    crm/
+  pages/
+    Home/
+    Services/
+    ServiceDetails/
+    Team/
+    SpecialistDetails/
+    Gallery/
+    About/
+    Contact/
+    Booking/
+    AdminLogin/
+    AdminDashboard/
+    AdminBookings/
+    AdminCalendar/
+    AdminClients/
+    AdminServices/
+    AdminMasters/
+    AdminGallery/
+    AdminQuickReplies/
+    AdminSettings/
+  hooks/
+  contexts/
+  services/
+    firebase/
+    firestore/
+    realtime/
+    auth/
+    telegram/
+    local-crm/
+  types/
+  utils/
+  styles/
+
+server/
+  routes/
+  middleware/
+  services/
+
+firebase/
+  firestore.rules
+  database.rules
+  firestore.indexes.json
+
+tests/
+
+public/
+  assets/
+
+Also include:
+
+.env.example
+README.md
+package.json
+firebase.json
+deployment configuration
+testing configuration
+
+Adjust the structure if necessary, but maintain clear separation of concerns.
+
+==================================================
+04. MULTI-PAGE PUBLIC WEBSITE
+==================================================
+
+Implement real routing.
+
+Required routes:
+
+/
+ /services
+ /services/:slug
+ /team
+ /team/:slug
+ /gallery
+ /about
+ /contact
+ /booking
+
+Each route must work when opened directly.
+
+No fake navigation.
+
+No broken links.
+
+No empty placeholder pages.
+
+Create a shared header and footer.
+
+All public pages must use the approved design system.
+
+Homepage:
+- Editorial hero.
+- Actual salon imagery.
+- Brand introduction.
+- Featured services.
+- Specialists.
+- Gallery previews.
+- Testimonials.
+- Booking CTA.
+- Contact information.
+
+Services:
+- Dynamic service catalog.
+- Categories.
+- Search.
+- Service descriptions.
+- Prices.
+- Duration.
+- Images.
+- Specialist associations.
+
+Team:
+- Dynamic specialists.
+- Portraits.
+- Specializations.
+- Experience.
+- Profiles.
+
+Gallery:
+- Dynamic gallery.
+- Image previews.
+- Category filters.
+- Responsive layouts.
+- Lightbox.
+
+Contact:
+- Address.
+- Phone.
+- WhatsApp.
+- Instagram.
+- Working hours.
+- Map.
+- Contact links.
+
+All public content must be loaded from Firestore.
+
+Use graceful loading, error and empty states.
+
+Never invent real business information.
+
+Initial demonstration data must be clearly identified as sample content.
+
+==================================================
+05. FIREBASE CONFIGURATION
+==================================================
+
+Use Firebase modular SDK.
+
+Create a centralized Firebase initialization module.
+
+Use environment variables for configuration.
+
+Required variables:
+
+VITE_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID
+VITE_FIREBASE_DATABASE_URL
+VITE_FIREBASE_APP_ID
+
+Create .env.example.
+
+Never invent Firebase configuration values.
+
+Never commit actual private credentials.
+
+Firebase client configuration is not a substitute for security rules.
+
+Never expose service account credentials or private keys in frontend code.
+
+Do not use Firebase Storage.
+
+Do not silently substitute another database.
+
+==================================================
+06. FIRESTORE DATA MODEL
+==================================================
+
+Cloud Firestore stores public salon content and configuration.
+
+Create collections:
+
+services
+categories
+masters
+gallery
+reviews
+settings
+adminAudit
+
+Services document:
+
+{
+  name: {
+    ru: "",
+    tj: "",
+    en: ""
+  },
+  slug: "",
+  categoryId: "",
+  description: {
+    ru: "",
+    tj: "",
+    en: ""
+  },
+  price: 0,
+  currency: "TJS",
+  durationMinutes: 0,
+  imageUrl: "",
+  masterIds: [],
+  isPublished: false,
+  displayOrder: 0,
+  createdAt: null,
+  updatedAt: null
+}
+
+Masters document:
+
+{
+  name: "",
+  position: {
+    ru: "",
+    tj: "",
+    en: ""
+  },
+  biography: {
+    ru: "",
+    tj: "",
+    en: ""
+  },
+  experienceYears: 0,
+  specializations: [],
+  serviceIds: [],
+  portraitUrl: "",
+  isActive: true,
+  displayOrder: 0,
+  createdAt: null,
+  updatedAt: null
+}
+
+Categories must support three languages.
+
+Gallery documents must support:
+- Image URL.
+- Caption.
+- Category.
+- Publication status.
+- Display order.
+
+Settings must contain:
+- Brand details.
+- Contact details.
+- Social links.
+- Working hours.
+- Address.
+- Hero content.
+- Language configuration.
+
+Use server timestamps where appropriate.
+
+Implement data validation.
+
+Create appropriate indexes.
+
+Implement pagination when needed.
+
+Do not load the entire database unnecessarily.
+
+==================================================
+07. REALTIME DATABASE
+==================================================
+
+Use Firebase Realtime Database for:
+
+- Working schedules.
+- Specialist availability.
+- Shared operational availability state.
+
+Example structure:
+
+availability/
+  specialists/
+    specialistId/
+      workingHours/
+      breaks/
+      daysOff/
+      unavailablePeriods/
+
+Use structured data.
+
+Use proper server timestamps.
+
+Prevent public users from modifying availability.
+
+Only authorized administrators can change schedules.
+
+Public users may read only the availability information needed by the booking interface.
+
+Never store customer personal data in public availability paths.
+
+Important:
+
+The initial CRM and appointment records are local-only.
+
+Do not pretend that locally stored appointments automatically synchronize to the shared Realtime Database.
+
+Do not claim that a requested slot is reserved until the administrator confirms it.
+
+==================================================
+08. AUTHENTICATION AND ACCESS CONTROL
+==================================================
+
+Initially authorized owner:
+
+admin@mm.tj
+
+Implement Firebase Email/Password Authentication.
+
+No public administrator registration.
+
+No public account creation.
+
+The owner account will be created separately in Firebase Authentication.
+
+The application must:
+- Authenticate the user.
+- Check the authorized owner identity.
+- Require verified email.
+- Maintain secure sessions.
+- Handle expired sessions.
+- Support logout.
+- Protect all admin routes.
+- Redirect unauthenticated users to login.
+
+The email check in React is not sufficient security.
+
+Enforce authorization using Firebase Security Rules.
+
+Initially authorize only the verified admin@mm.tj account.
+
+Do not grant access based only on a frontend role variable.
+
+Prepare future Owner and Manager role support.
+
+Managers must not be able to elevate their own permissions.
+
+Future manager roles must be granted through trusted server-side administrative functionality or Firebase custom claims.
+
+Do not create a public manager registration system.
+
+==================================================
+09. ADMIN DASHBOARD
+==================================================
+
+Build the actual MijMary Control Center.
+
+It must be functional, not a static mockup.
+
+Overview widgets:
+- Today's appointments.
+- New requests entered by the administrator.
+- Waiting.
+- Confirmed.
+- Completed.
+- Cancelled.
+- Active specialists.
+
+Include:
+- Today's schedule.
+- Upcoming appointments.
+- Recent clients.
+- Recent activity.
+- Weekly appointment chart.
+- Popular services.
+
+Do not fabricate revenue or business metrics.
+
+All displayed statistics must be calculated from actual available data.
+
+Provide loading, empty and error states.
+
+==================================================
+10. LOCAL CRM — STRICT PRIVACY REQUIREMENT
+==================================================
+
+This is a critical requirement.
+
+Client personal information must initially be stored exclusively in the administrator's local browser.
+
+Use localStorage for the initial local CRM implementation.
+
+Do not send client names, phone numbers, personal notes or appointment histories to Firestore.
+
+Do not send them to Realtime Database.
+
+Do not upload them to a third-party analytics service.
+
+Do not store client personal information in browser URLs.
+
+Implement:
+
+- Create client.
+- Edit client.
+- Delete client with confirmation.
+- Search by name.
+- Search by phone.
+- Client profiles.
+- Appointment history.
+- Notes.
+- Last visit.
+- Total visits.
+- Quick contact links.
+
+Implement JSON backup and restore.
+
+Include:
+- Schema version.
+- Data validation.
+- Backup timestamps.
+- Import preview.
+- Duplicate detection.
+- Restore confirmation.
+- Error handling.
+
+Handle localStorage quota errors.
+
+Warn administrators before clearing local data.
+
+Explain that local data is tied to the specific browser and device.
+
+Do not imply automatic synchronization.
+
+==================================================
+11. TELEGRAM INTEGRATION
+==================================================
+
+Primary Telegram destination:
+
+@LordFrontend
+
+Public booking flow:
+
+1. Customer chooses service.
+2. Customer chooses specialist.
+3. Customer selects preferred date.
+4. Customer selects preferred time.
+5. Customer enters name.
+6. Customer enters Tajikistan phone number.
+7. Customer adds optional comments.
+8. Customer reviews the request.
+9. Customer opens Telegram.
+
+Create a properly URL-encoded prefilled message.
+
+Use the Telegram destination:
+
+https://t.me/LordFrontend
+
+Append the supported message parameter when appropriate.
+
+The user must manually send the message.
+
+Do not claim that the message was automatically delivered.
+
+Do not claim that Telegram has confirmed the booking.
+
+Display a clear instruction that the customer must press Send in Telegram.
+
+After opening Telegram, the website must not display a false confirmed state.
+
+Provide a fallback to copy the booking text if Telegram cannot be opened.
+
+Create an administrator workflow:
+
+The administrator receives the request in Telegram.
+
+Because the initial CRM is strictly local and no Telegram bot backend is being used, the administrator manually adds the incoming request to the local CRM.
+
+Never pretend that incoming Telegram messages automatically appear inside the dashboard.
+
+Design the interface to make manual request entry extremely fast.
+
+Provide a direct Telegram chat action.
+
+Do not put a Telegram bot token or private credentials in frontend code.
+
+==================================================
+12. BOOKING MANAGEMENT
+==================================================
+
+All initial administrative booking records must be local.
+
+Implement:
+- Create booking.
+- Edit booking.
+- Cancel booking.
+- Reschedule booking.
+- Assign specialist.
+- Assign service.
+- Select date.
+- Select time.
+- Add notes.
+- Change status.
+- View appointment history.
+
+Statuses:
+
+new
+contacted
+waiting
+confirmed
+completed
+cancelled
+no_show
+
+Prevent conflicting appointments within the local administrator's records.
+
+Respect:
+- Service duration.
+- Specialist working hours.
+- Breaks.
+- Days off.
+- Existing confirmed appointments.
+
+Make clear that public booking requests are requests, not guaranteed reservations.
+
+Create daily, weekly and monthly calendar views.
+
+Implement useful filters.
+
+==================================================
+13. QUICK REPLIES
+==================================================
+
+Store initial quick reply templates locally.
+
+Implement:
+- Create.
+- Edit.
+- Delete.
+- Categorize.
+- Search.
+- Copy.
+- Insert variables.
+
+Supported variables:
+
+{client_name}
+{service}
+{master}
+{date}
+{time}
+{price}
+{salon_name}
+
+Initial templates:
+- Greeting.
+- Service clarification.
+- Date clarification.
+- Available time suggestion.
+- Confirmation.
+- Reminder.
+- Rescheduling.
+- Cancellation.
+- Thank you.
+
+Implement accurate variable replacement.
+
+Do not claim that a copied message was sent.
+
+==================================================
+14. SERVICE MANAGEMENT
+==================================================
+
+The owner must be able to manage all services without changing code.
+
+Implement complete CRUD functionality:
+
+- Create service.
+- Edit service.
+- Delete service.
+- Publish.
+- Unpublish.
+- Change order.
+- Assign category.
+- Assign specialists.
+- Set prices.
+- Set duration.
+- Add description in RU/TJ/EN.
+- Add image URL.
+- Preview image.
+
+Validate all fields.
+
+Prevent invalid negative prices and invalid durations.
+
+Use confirmation before destructive actions.
+
+==================================================
+15. MASTER MANAGEMENT
+==================================================
+
+Implement complete CRUD functionality.
+
+The owner can:
+- Add a specialist.
+- Edit a specialist.
+- Remove a specialist.
+- Activate or deactivate.
+- Add portrait URL.
+- Preview portrait.
+- Add biography.
+- Add specializations.
+- Assign services.
+- Configure working hours.
+- Configure breaks.
+- Configure days off.
+
+Public team pages must update automatically when published data changes.
+
+==================================================
+16. IMAGE MANAGEMENT
+==================================================
+
+Do not use Firebase Storage.
+
+Use direct image URLs.
+
+For all images:
+- Validate URL format.
+- Show image preview.
+- Handle broken images.
+- Provide fallback placeholders.
+- Use lazy loading.
+- Preserve aspect ratios.
+- Use appropriate object-fit.
+- Optimize rendering.
+
+Never stretch portraits.
+
+Never stretch salon interior photography.
+
+==================================================
+17. INTERNATIONALIZATION
+==================================================
+
+Implement three complete languages:
+
+Russian.
+Tajik.
+English.
+
+Use a proper translation architecture.
+
+Every public page must support all three languages.
+
+Admin interface should default to Russian.
+
+Allow language switching.
+
+Remember the selected language locally.
+
+Do not mix languages randomly.
+
+Do not translate the brand name.
+
+Prices must use TJS.
+
+Phone numbers must support +992.
+
+==================================================
+18. DESIGN AND RESPONSIVENESS
+==================================================
+
+Implement the supplied Stitch design as closely as possible.
+
+Do not substitute the design with a generic Tailwind template.
+
+Preserve:
+- Editorial compositions.
+- Premium photography.
+- Generous spacing.
+- Refined typography.
+- Pink and cream identity.
+- Champagne accents.
+- Elegant navigation.
+- High-quality interactions.
+
+Test:
+360px
+390px
+430px
+768px
+1024px
+1440px
+1920px
+
+Create deliberate mobile layouts.
+
+No horizontal overflow.
+
+No clipped content.
+
+No broken images.
+
+No desktop-only admin functions.
+
+All interactive controls must work.
+
+Use accessible touch targets.
+
+Support keyboard navigation.
+
+Respect reduced-motion preferences.
+
+==================================================
+19. SECURITY
+==================================================
+
+Security is mandatory.
+
+Implement:
+- Firestore Security Rules.
+- Realtime Database Security Rules.
+- Protected routes.
+- Owner authorization.
+- Verified email checks.
+- Input validation.
+- Output escaping.
+- Secure error handling.
+- No secrets in frontend.
+- No public registration.
+- No unrestricted database rules.
+- No test-mode production rules.
+
+Public users must only be able to read published public content and permitted availability data.
+
+Only the authorized owner can modify public content and schedules.
+
+Local CRM information must remain local.
+
+Do not expose admin audit records publicly.
+
+Do not rely on hidden frontend buttons as security.
+
+Create rule tests for:
+- Unauthenticated user.
+- Unauthorized authenticated user.
+- Authorized owner.
+- Public read access.
+- Unauthorized writes.
+
+Do not deploy insecure permissive rules.
+
+==================================================
+20. ERROR HANDLING AND RELIABILITY
+==================================================
+
+Every important operation must have:
+- Loading state.
+- Success feedback.
+- Error feedback.
+- Validation.
+- Retry behavior where appropriate.
+
+Handle:
+- Firebase unavailable.
+- Authentication failure.
+- Database permission errors.
+- Invalid image URLs.
+- Local storage unavailable.
+- Local storage quota exceeded.
+- Network interruption.
+- Invalid form submissions.
+- Duplicate records.
+- Missing content.
+
+Never silently swallow important errors.
+
+Do not display fake success messages.
+
+==================================================
+21. TESTING
+==================================================
+
+Write actual tests.
+
+Unit tests:
+- Price validation.
+- Phone validation.
+- Translation selection.
+- Booking validation.
+- Time conflict detection.
+- Quick reply variable replacement.
+- Local CRM persistence.
+- JSON import/export.
+
+Integration tests:
+- Firebase initialization.
+- Authentication.
+- Firestore CRUD.
+- Realtime Database access.
+- Local booking management.
+
+Security tests:
+- Unauthorized users cannot write.
+- Unauthorized users cannot enter the admin area.
+- Owner can manage permitted content.
+- Public users cannot access private data.
+
+End-to-end tests:
+- Browse services.
+- View specialist.
+- Change language.
+- Submit booking request.
+- Open Telegram.
+- Login as owner.
+- Create service.
+- Edit service.
+- Add specialist.
+- Create local client.
+- Create appointment.
+- Export CRM.
+- Restore CRM.
+
+Do not claim tests passed unless they were actually executed.
+
+Fix discovered failures.
+
+==================================================
+22. PERFORMANCE AND SEO
+==================================================
+
+Implement:
+- Lazy-loaded images.
+- Responsive images.
+- Route-level code splitting.
+- Optimized assets.
+- Sensible caching.
+- Fast initial rendering.
+- Semantic HTML.
+- Page titles.
+- Meta descriptions.
+- Open Graph tags.
+- Sitemap.
+- Robots.txt.
+- Favicon.
+- Accessible image alt text.
+
+Use appropriate Tajikistan local business metadata.
+
+Do not fabricate business addresses or contact information.
+
+==================================================
+23. DEPLOYMENT
+==================================================
+
+Prepare the application for deployment.
+
+Preferred option:
+
+Google Cloud Run if the selected application requires its Node.js server runtime.
+
+Also provide a static deployment option if the final application architecture does not require a server.
+
+Create:
+- Production build configuration.
+- Deployment instructions.
+- Environment variable documentation.
+- Firebase setup instructions.
+- Security rules deployment instructions.
+- Domain configuration instructions.
+- HTTPS requirements.
+- Backup instructions.
+
+Do not claim that a project is deployed unless it has actually been deployed and verified.
+
+Explain any Google Cloud billing requirements before deployment.
+
+Do not commit secrets to GitHub.
+
+==================================================
+24. REQUIRED DOCUMENTATION
+==================================================
+
+Create a complete README.md.
+
+It must explain:
+
+1. What the application does.
+2. Technology stack.
+3. Project structure.
+4. How to install dependencies.
+5. How to run locally.
+6. How to configure Firebase.
+7. How to create the owner account.
+8. How to deploy security rules.
+9. How to configure environment variables.
+10. How to build production.
+11. How to deploy.
+12. How to back up local CRM data.
+13. How Telegram booking works.
+14. Known limitations.
+
+Create a separate LAUNCH_CHECKLIST.md.
+
+Create .env.example.
+
+Create FIREBASE_SETUP.md.
+
+Create SECURITY.md.
+
+==================================================
+25. EXECUTION STRATEGY
+==================================================
+
+Work in implementation stages, but continue until the project is complete.
+
+STAGE 1:
+Inspect the supplied Stitch project and build an implementation plan.
+
+STAGE 2:
+Create the project structure and design system.
+
+STAGE 3:
+Implement all public pages.
+
+STAGE 4:
+Implement Firebase integration.
+
+STAGE 5:
+Implement authentication and security rules.
+
+STAGE 6:
+Implement admin dashboard.
+
+STAGE 7:
+Implement local CRM.
+
+STAGE 8:
+Implement booking management and calendar.
+
+STAGE 9:
+Implement Telegram booking flow.
+
+STAGE 10:
+Implement service, master and gallery management.
+
+STAGE 11:
+Implement localization.
+
+STAGE 12:
+Implement testing and fix failures.
+
+STAGE 13:
+Optimize responsive behavior and performance.
+
+STAGE 14:
+Prepare production deployment and documentation.
+
+Do not stop after writing a plan.
+
+Do not ask me to manually write code that you can implement yourself.
+
+Do not replace missing Firebase credentials with invented values.
+
+If a configuration value is missing, create the correct configuration interface and document exactly what I must provide.
+
+If an external service requires manual setup, explain the exact steps.
+
+Continue implementing all other independent functionality.
+
+==================================================
+26. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The project is only considered complete when:
+
+- All required public pages work.
+- All required admin pages work.
+- Routing works.
+- Firebase Authentication works.
+- Unauthorized users are blocked.
+- Firestore CRUD works.
+- Realtime Database integration works.
+- Security rules are implemented and tested.
+- Local CRM works.
+- CRM export and import work.
+- Booking management works.
+- Calendar works.
+- Telegram message preparation works.
+- Services are manageable.
+- Masters are manageable.
+- Images can be added through URLs.
+- RU/TJ/EN switching works.
+- Mobile layouts work.
+- No critical console errors remain.
+- Production build succeeds.
+- Documentation is complete.
+- Deployment instructions are accurate.
+
+Do not mark incomplete functionality as complete.
+
+Do not use fake backend implementations.
+
+Do not use mock data as a replacement for real Firebase functionality.
+
+Mock data may only be used in a clearly separated development/demo mode.
+
+If credentials or external setup prevent full verification, identify exactly what remains unverified.
+
+FINAL INSTRUCTION:
+
+Build the actual MijMary Rose Beauty Studio application.
+
+Preserve the supplied design.
+
+Make it exceptionally beautiful.
+
+Make it technically sound.
+
+Make it secure.
+
+Make it easy to manage.
+
+Make it ready for real-world operation.
+
+Do not merely describe what you would build.
+
+IMPLEMENT IT.

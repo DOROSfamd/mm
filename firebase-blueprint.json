@@ -1,0 +1,143 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "Multilingual beauty studio service priced in TJS",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "object", "description": "Localized ru/tj/en name" },
+        "shortDescription": { "type": "object" },
+        "description": { "type": "object" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["TJS"] },
+        "durationMinutes": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "masterIds": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["slug", "categoryId", "name", "price", "currency", "durationMinutes", "isPublished", "displayOrder"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Multilingual service category",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "object" },
+        "description": { "type": "object" },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["slug", "name", "displayOrder", "isActive"]
+    },
+    "Master": {
+      "title": "Master",
+      "description": "Studio specialist profile",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "position": { "type": "object" },
+        "biography": { "type": "object" },
+        "experienceYears": { "type": "number" },
+        "specializations": { "type": "array" },
+        "serviceIds": { "type": "array" },
+        "portraitUrl": { "type": "string", "maxLength": 1000 },
+        "portfolioUrls": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["slug", "name", "position", "experienceYears", "isActive", "displayOrder"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Studio gallery photograph referenced by direct URL",
+      "type": "object",
+      "properties": {
+        "title": { "type": "object" },
+        "caption": { "type": "object" },
+        "category": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 1000 },
+        "aspect": { "type": "string", "enum": ["wide", "tall", "square"] },
+        "isPublished": { "type": "boolean" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["title", "category", "imageUrl", "isPublished", "displayOrder"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Moderated guest review",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "text": { "type": "object" },
+        "serviceName": { "type": "object" },
+        "isPublished": { "type": "boolean" },
+        "createdAtLabel": { "type": "string", "maxLength": 20 }
+      },
+      "required": ["authorName", "rating", "text", "isPublished"]
+    },
+    "StudioSettings": {
+      "title": "StudioSettings",
+      "description": "Public brand, contact, Rudaki Plaza address, and hero settings",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "whatsapp": { "type": "string", "maxLength": 32 },
+        "telegramHandle": { "type": "string", "maxLength": 64 },
+        "building": { "type": "string", "maxLength": 120 },
+        "mapsUrl": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["brandName", "telegramHandle", "mapsUrl"]
+    },
+    "AdminAudit": {
+      "title": "AdminAudit",
+      "description": "Owner-only audit trail for catalog modifications",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 40 },
+        "entityType": { "type": "string", "maxLength": 40 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "actorEmail": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["action", "entityType", "entityId", "summary", "actorEmail"]
+    }
+  },
+  "firestore": {
+    "/services/{serviceId}": {
+      "schema": { "$ref": "Service" },
+      "description": "Publicly readable published services; owner-only writes."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Publicly readable active categories; owner-only writes."
+    },
+    "/masters/{masterId}": {
+      "schema": { "$ref": "Master" },
+      "description": "Publicly readable active specialists; owner-only writes."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "GalleryItem" },
+      "description": "Publicly readable published gallery images; owner-only writes."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Publicly readable published reviews; owner-only writes."
+    },
+    "/settings/{settingsId}": {
+      "schema": { "$ref": "StudioSettings" },
+      "description": "Public studio contact and hero configuration; owner-only writes."
+    },
+    "/adminAudit/{auditId}": {
+      "schema": { "$ref": "AdminAudit" },
+      "description": "Owner-only audit records; never publicly readable."
+    }
+  }
+}

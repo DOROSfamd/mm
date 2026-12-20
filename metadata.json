@@ -1,0 +1,6 @@
+{
+  "name": "MijMary Rose Beauty Studio",
+  "description": "Студия красоты MijMary Rose Beauty Studio в Худжанде (Rudaki Plaza). Каталог услуг в TJS, мастера, галерея и быстрая запись через Telegram @LordFrontend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
