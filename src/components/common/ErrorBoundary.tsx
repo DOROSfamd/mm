@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
                 Обновить страницу
               </button>
               <a
-                href="/"
+                href={import.meta.env.BASE_URL || '/'}
                 className="px-5 py-2.5 border border-[#D8CAC2] text-[#453532] text-sm font-medium hover:bg-[#F7E6E4]/60 transition-colors"
               >
                 На главную
